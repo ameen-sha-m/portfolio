@@ -4,21 +4,21 @@ const skills = [
     ['JavaScript', 'programming', 'fa-brands fa-js', 35],
     ['C', 'programming', 'fa-solid fa-code', 60],
     ['HTML & CSS', 'programming', 'fa-brands fa-html5', 58],
-    ['Ethical Hacking', 'security', 'fa-solid fa-user-secret', 30],
+    ['Ethical Hacking', 'security', 'fa-solid fa-user-secret', 20],
     ['Network Security', 'security', 'fa-solid fa-network-wired', 30],
     ['Web Security', 'security', 'fa-solid fa-shield-halved', 29],
-    ['Vulnerability Assessment', 'security', 'fa-solid fa-magnifying-glass', 50],
-    ['Linux', 'security', 'fa-brands fa-linux', 55],
+    ['Vulnerability Assessment', 'security', 'fa-solid fa-magnifying-glass', 20],
+    ['Linux', 'security', 'fa-brands fa-linux', 75],
     ['Cryptography', 'security', 'fa-solid fa-key', 15],
     ['Git & GitHub', 'tools', 'fa-brands fa-git-alt', 60],
-    ['Wireshark', 'tools', 'fa-solid fa-wave-square', 22],
+    ['Wireshark', 'tools', 'fa-solid fa-wave-square', 12],
     ['Nmap', 'tools', 'fa-solid fa-radar', 20],
     ['Burp Suite', 'tools', 'fa-solid fa-bug', 20],
     ['VirtualBox', 'tools', 'fa-solid fa-cube', 52],
     ['VS Code', 'tools', 'fa-solid fa-laptop-code', 78],
-    ['SQL', 'other', 'fa-solid fa-database', 58],
-    ['REST APIs', 'other', 'fa-solid fa-plug', 55],
-    ['LLM Integration', 'other', 'fa-solid fa-brain', 48],
+    ['SQL', 'other', 'fa-solid fa-database', 18],
+    ['REST APIs', 'other', 'fa-solid fa-plug', 5],
+    ['LLM Integration', 'other', 'fa-solid fa-brain', 8],
     ['Prompt Engineering', 'other', 'fa-solid fa-wand-magic-sparkles', 78]
 ];
 
@@ -86,6 +86,45 @@ const projects = [
         solution: 'Used the HTML Canvas API to combine background, uploaded photo, and transparent foreground layers into a downloadable poster.'
     },
 
+    {
+    title: 'PHISHSHIELD - AI-Powered Phishing Detection Portal',
+    cat: 'web',
+    label: 'CYBER SECURITY',
+    demo: '#',
+    github: 'YOUR_GITHUB_REPOSITORY_URL',
+    desc: 'An AI-powered phishing detection portal that analyzes submitted URLs, identifies potential phishing threats, and generates risk scores to help users stay safe from malicious websites.',
+    tech: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'PHP',
+        'Python',
+        'MySQL',
+        'Scikit-learn',
+        'Pandas',
+        'Random Forest',
+        'Apache'
+    ],
+    bg: 'linear-gradient(135deg,#0f172a,#0891b2)',
+    problem: 'Phishing websites imitate legitimate platforms to trick users into sharing sensitive information. Many users struggle to identify suspicious URLs and recognize online threats.',
+    objective: 'Develop an AI-powered web portal that analyzes URLs, detects potential phishing websites, and provides understandable risk assessments to improve cybersecurity awareness.',
+    features: [
+        'URL submission and validation',
+        'AI/ML-based phishing detection',
+        'URL feature extraction',
+        'Phishing risk score generation',
+        'Legitimate and phishing classification',
+        'Scan result visualization',
+        'User scan history',
+        'Role-based user authentication',
+        'Admin dashboard and management',
+        'MySQL database integration'
+    ],
+    security: 'Implements role-based access control, user authentication, URL validation, and database-backed scan history. The machine learning model analyzes URL characteristics to identify potential phishing threats.',
+    challenge: 'Integrating a Python-based machine learning model with a PHP web application while ensuring reliable communication between the frontend, backend, database, and prediction system.',
+    solution: 'Developed a modular architecture integrating PHP and MySQL for application management with a Python-based Random Forest machine learning model for phishing URL classification.'
+},
+
     
 ];
 
@@ -103,7 +142,7 @@ function renderProjects(filter = 'all') {
     projectGrid.innerHTML = projects
         .map((p, i) => ({ ...p, index: i }))
         .filter(p => filter === 'all' || p.cat === filter)
-        .map(p => `<article class="project-card glass tilt"><div class="project-visual" style="--project-bg:${p.bg}"><span>${p.label}</span>${p.statusLabel ? `<span class="project-status">${p.statusLabel}</span>` : ''}</div><div class="project-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tags">${p.tech.map(t => `<span>${t}</span>`).join('')}</div><div class="project-links">${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>` : ''}${p.demo ? `<a href="${p.demo}" target="_blank">Demo</a>` : '<span class="demo-disabled">Demo</span>'}<button class="details" data-project="${p.index}">Details <i class="fa-solid fa-arrow-right"></i></button></div></div></article>`)
+        .map(p => `<article class="project-card glass tilt"><div class="project-visual" style="--project-bg:${p.bg}"><span>${p.label}</span>${p.statusLabel ? `<span class="project-status">${p.statusLabel}</span>` : ''}</div><div class="project-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tags">${p.tech.map(t => `<span>${t}</span>`).join('')}</div><div class="project-links">${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>` : ''}${p.demo && p.demo !== '#' ? `<a href="${p.demo}" target="_blank" rel="noopener noreferrer">Demo</a>` : `<a href="#" class="demo-disabled" onclick="event.preventDefault(); alert('Sorry! This project has not been deployed online yet.');">Demo</a>`}<button class="details" data-project="${p.index}">Details <i class="fa-solid fa-arrow-right"></i></button></div></div></article>`)
         .join('');
 
     applyTilt();
@@ -136,7 +175,7 @@ projectGrid.addEventListener('click', e => {
 
     const p = projects[button.dataset.project];
 
-    document.querySelector('#modal-content').innerHTML = `<div class="modal-inner"><p class="eyebrow">${p.label} / PROJECT DETAIL</p><h2>${p.title}</h2><p>${p.desc}</p><div class="modal-grid"><div class="modal-box"><h3>Problem & objective</h3><p><b>Problem:</b> ${p.problem}</p><p><b>Objective:</b> ${p.objective}</p></div><div class="modal-box"><h3>Security approach</h3><p>${p.security}</p><h3>Challenge & solution</h3><p>${p.challenge} ${p.solution}</p></div></div><div class="modal-box"><h3>Key features</h3><div class="tags">${p.features.map(f => `<span>${f}</span>`).join('')}</div></div><p class="tags" style="margin-top:16px">${p.tech.map(t => `<span>${t}</span>`).join('')}</p><a class="modal-link" href="#" target="_blank"><i class="fa-brands fa-github"></i> GitHub repository</a>${p.demo ? `<a class="modal-link" href="${p.demo}" target="_blank">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : '<span class="modal-link disabled">No demo</span>'}</div>`;
+    document.querySelector('#modal-content').innerHTML = `<div class="modal-inner"><p class="eyebrow">${p.label} / PROJECT DETAIL</p><h2>${p.title}</h2><p>${p.desc}</p><div class="modal-grid"><div class="modal-box"><h3>Problem & objective</h3><p><b>Problem:</b> ${p.problem}</p><p><b>Objective:</b> ${p.objective}</p></div><div class="modal-box"><h3>Security approach</h3><p>${p.security}</p><h3>Challenge & solution</h3><p>${p.challenge} ${p.solution}</p></div></div><div class="modal-box"><h3>Key features</h3><div class="tags">${p.features.map(f => `<span>${f}</span>`).join('')}</div></div><p class="tags" style="margin-top:16px">${p.tech.map(t => `<span>${t}</span>`).join('')}</p><a class="modal-link" href="#" target="_blank"><i class="fa-brands fa-github"></i> GitHub repository</a>${p.demo && p.demo !== '#' ? `<a class="modal-link" href="${p.demo}" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : `<a class="modal-link disabled" href="#" onclick="event.preventDefault(); alert('Sorry! This project has not been deployed online yet.');">Live demo</a>`}</div>`;
 
     modal.showModal();
 });
